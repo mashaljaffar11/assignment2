@@ -1,0 +1,345 @@
+{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "5882d677-86b1-4290-a9e7-fb6eaee15e9a",
+   "metadata": {},
+   "source": [
+    "                                      COMSATS UNIVERSITY ISLAMABAD, LAHORE CAMPUS\n",
+    "                                      PROGGRAMING LANGUAGE FOR BUSINESS ANALYTICS\n",
+    "                                                 ASSIGNMENT NO:01\n",
+    "                                             NAME: MASHAL JAN JAFFAR\n",
+    "                                             ROLL NO : SP25-BBA-016"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "ccc92506-4004-40fe-a363-04639fe61753",
+   "metadata": {},
+   "source": [
+    "a) Create a dictionary to store information about a person (name, age, city, hobbies)."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "0746632d-c38a-4a3f-972c-3743c86a735d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "{'name': 'mashal', 'age': 21, 'city': 'quetta', 'hobbies': 'reading,journaling,painting'}\n"
+     ]
+    }
+   ],
+   "source": [
+    "my_diary = {'name':'mashal','age':21,'city':'quetta','hobbies': 'reading,journaling,painting'}\n",
+    "print(my_diary)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2928c930-5986-4cea-8349-b6acf963272e",
+   "metadata": {},
+   "source": [
+    "b) Write a program to count the frequency of words in a given text."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "75cc75ec-821c-41be-a54b-1e1889ef94a5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "text = input('an apple a day keeps the doctor away :')\n",
+    "words = text.lower().split()\n",
+    "word_count = {}\n",
+    "for word in words:\n",
+    "    if word in word_count:\n",
+    "        word_count[word] += 1\n",
+    "    else:\n",
+    "        word_count[word] = 1\n",
+    "print(\"\\nWord Frequencies:\")\n",
+    "for word, count in word_count.items():\n",
+    "    print(word, \":\", count)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "34b8660c-cfa7-4e9d-842e-c11da2f0928f",
+   "metadata": {},
+   "source": [
+    "c) Implement a simple inventory system using dictionaries."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "642c4892-1b45-4da6-8645-a9943fe72c8b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "pineapple : 15\n",
+      "banana : 5\n",
+      "orange : 8\n",
+      "grapes : 12\n"
+     ]
+    }
+   ],
+   "source": [
+    "inventory = {'pineapple':10,'banana':5,'orange':8}\n",
+    "inventory['grapes']=12\n",
+    "inventory['pineapple']+=5\n",
+    "for item,quantity in inventory.items():\n",
+    "    print(item,':',quantity)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "d5aa086a-8adf-4dd1-ac5c-b53477cfef71",
+   "metadata": {},
+   "source": [
+    "d) Analyze a dataset of customer orders to find the most popular product category."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "cf9b5232-eb6c-44e0-9c6c-7ed2b4b90c3b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "most popular category: electronics\n",
+      "most popular category: electronics\n",
+      "most popular category: electronics\n"
+     ]
+    }
+   ],
+   "source": [
+    "orders = {'category':'electronics'},{'category':'books'},{'category':'clothing'}\n",
+    "category_count = {}\n",
+    "for order in orders:\n",
+    "    category = order['category']\n",
+    "    if category in category_count:\n",
+    "        category_count[category]+=1\n",
+    "    else:\n",
+    "        category_count[category] = 1\n",
+    "    most_popular = max(category_count,key=category_count.get)\n",
+    "    print('most popular category:',most_popular)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "25b8ee72-24a3-47e7-a758-dbc60668dc38",
+   "metadata": {},
+   "source": [
+    "e) Create a dictionary to store student grades and calculate the average grade."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "b675eae5-3b46-4eb3-bfa4-6a3fa965ea39",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "student_grades = { 'sana': 85,'Sara': 90, 'Ahmed': 78,'Zara': 92}\n",
+    "average = sum(student_grades.values()) / len(student_grades)\n",
+    "print(\"Average Grade:\", average)\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "5df5f7d7-65fe-40ff-9517-7c079799e09b",
+   "metadata": {},
+   "source": [
+    "f) Inventory Management:\n",
+    "Create a dictionary to store product information: name, quantity, price.\n",
+    "Implement functions to:\n",
+    "Add new products\n",
+    "Update product quantities\n",
+    "Calculate total inventory value\n",
+    "Generate a report of low-stock items"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "74e5fc5a-4a4a-4dfa-a2f9-3d267f923f44",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Total Value: 502500\n"
+     ]
+    }
+   ],
+   "source": [
+    "inventory = {}\n",
+    "def add_product(name, quantity, price):\n",
+    "    inventory[name] = {\"quantity\": quantity, \"price\": price}\n",
+    "def update_quantity(name, quantity):\n",
+    "    if name in inventory:\n",
+    "        inventory[name][\"quantity\"] += quantity\n",
+    "def total_value():\n",
+    "    total = 0\n",
+    "    for product in inventory.values():\n",
+    "        total += product[\"quantity\"] * product[\"price\"]\n",
+    "    return total\n",
+    "def low_stock(threshold=5):\n",
+    "    for name, details in inventory.items():\n",
+    "        if details[\"quantity\"] < threshold:\n",
+    "            print(name, \"is low on stock\")\n",
+    "add_product(\"Laptop\", 10, 50000)\n",
+    "add_product(\"Mouse\", 3, 500)\n",
+    "update_quantity(\"Mouse\", 2)\n",
+    "print(\"Total Value:\", total_value())\n",
+    "low_stock()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cd507610-ba8f-4b1d-8f34-f093715af36a",
+   "metadata": {},
+   "source": [
+    "g) Student Gradebook:\n",
+    "Create a dictionary to store student information: name, grades for different subjects.\n",
+    "Calculate the average grade for each student.\n",
+    "Find the highest and lowest grades in a specific subject.\n",
+    "Sort students by their average grades."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "13068df5-e175-404d-8d6d-591d3fe566b9",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Averages:\n",
+      "naveera 81.5\n",
+      "Sara 90.0\n",
+      "Ahmed 72.5\n",
+      "Math highest & lowest: (92, 70)\n",
+      "Sorted students: ['Sara', 'naveera', 'Ahmed']\n"
+     ]
+    }
+   ],
+   "source": [
+    "students = {'naveera': {'Math': 85, 'English': 78}, 'Sara': {'Math': 92, 'English': 88},'Ahmed': {'Math': 70, 'English': 75}}\n",
+    "def student_average(name):\n",
+    "    grades = students[name].values()\n",
+    "    return sum(grades) / len(grades)\n",
+    "def subject_stats(subject):\n",
+    "    scores = [s[subject] for s in students.values()]\n",
+    "    return max(scores), min(scores)\n",
+    "sorted_students = sorted(students.keys(), key=lambda x: student_average(x), reverse=True)\n",
+    "print(\"Averages:\")\n",
+    "for s in students:\n",
+    "    print(s, student_average(s))\n",
+    "print(\"Math highest & lowest:\", subject_stats(\"Math\"))\n",
+    "print(\"Sorted students:\", sorted_students)"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "f827ea02-a6a4-4e65-9636-5bb5bc3c243e",
+   "metadata": {},
+   "source": [
+    "h) Simple E-commerce Store:\n",
+    "Create a dictionary to store product information: name, price, quantity.\n",
+    "Implement a shopping cart feature where users can add and remove products.\n",
+    "Calculate the total cost of items in the cart.\n",
+    "Apply discounts and taxes to the total cost."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "2c976635-e46f-48e5-9168-53009147f7cb",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Cart: {'Phone': 2}\n",
+      "Total: 60000\n",
+      "Final Bill: 56700.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "products = { 'Lapto': {'price': 50000, 'quantity': 5}, 'Phone': {'price': 30000, 'quantity': 10}}\n",
+    "cart = {}\n",
+    "def add_to_cart(product, qty):\n",
+    "    if product in products and products[product][\"quantity\"] >= qty:\n",
+    "        cart[product] = cart.get(product, 0) + qty\n",
+    "        products[product][\"quantity\"] -= qty\n",
+    "def remove_from_cart(product, qty):\n",
+    "    if product in cart:\n",
+    "        cart[product] -= qty\n",
+    "        if cart[product] <= 0:\n",
+    "            del cart[product]\n",
+    "def calculate_total():\n",
+    "    total = 0\n",
+    "    for item, qty in cart.items():\n",
+    "        total += products[item][\"price\"] * qty\n",
+    "    return total\n",
+    "def final_bill(discount=0.1, tax=0.05):\n",
+    "    total = calculate_total()\n",
+    "    total -= total * discount\n",
+    "    total += total * tax\n",
+    "    return total\n",
+    "add_to_cart('Laptop', 1)\n",
+    "add_to_cart('Phone', 2)\n",
+    "print('Cart:', cart)\n",
+    "print('Total:', calculate_total())\n",
+    "print('Final Bill:', final_bill())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "08e92eaa-6c57-4172-afaf-966fcb61989d",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.5"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
